@@ -55,38 +55,38 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --radius: 0.875rem;
+  --background: #fff7f9;
+  --foreground: #3d2b33;
+  --card: #ffffff;
+  --card-foreground: #3d2b33;
+  --popover: #ffffff;
+  --popover-foreground: #3d2b33;
+  --primary: #ff5c8a;
+  --primary-foreground: #ffffff;
+  --secondary: #ffe4ec;
+  --secondary-foreground: #d6336c;
+  --muted: #fff0f4;
+  --muted-foreground: #8a6b77;
+  --accent: #ffd9e4;
+  --accent-foreground: #d6336c;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --border: #ffd9e4;
+  --input: #ffd9e4;
+  --ring: #ff5c8a;
+  --chart-1: #ff5c8a;
+  --chart-2: #ff9ebb;
+  --chart-3: #ffd43b;
+  --chart-4: #74c0fc;
+  --chart-5: #b197fc;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #3d2b33;
+  --sidebar-primary: #ff5c8a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fff0f4;
+  --sidebar-accent-foreground: #d6336c;
+  --sidebar-border: #ffd9e4;
+  --sidebar-ring: #ff5c8a;
 }
 
 .dark {
@@ -134,4 +134,47 @@
 
 body {
   @apply font-sans;
+}
+
+/* ---------- 漫画屋自定义动效与工具类 ---------- */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none;
+  }
+}
+
+::selection {
+  background: #ffd9e4;
+  color: #d6336c;
+}
+
+/* 柔粉卡片投影 */
+.shadow-soft {
+  box-shadow: 0 12px 40px -12px rgb(255 92 138 / 22%);
+}
+
+.shadow-soft-lg {
+  box-shadow: 0 20px 60px -16px rgb(255 92 138 / 32%);
+}
+
+/* 漫画网点背景纹理 */
+.bg-dots {
+  background-image: radial-gradient(#ffc2d4 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
 }

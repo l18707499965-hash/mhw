@@ -1,5 +1,9 @@
 # 项目上下文
 
+### 项目简介
+
+漫画屋官网：免费漫画阅读 APP「漫画屋」的多页面官方着陆页。全站仅一个转化动作——点击「免费获取下载地址」下载 Android APK。核心诉求是 SEO（百度 / 必应 / 谷歌）。
+
 ### 版本技术栈
 
 - **Framework**: Next.js 16 (App Router)
@@ -11,25 +15,48 @@
 ## 目录结构
 
 ```
-├── public/                 # 静态资源
-├── scripts/                # 构建与启动脚本
-│   ├── build.sh            # 构建脚本
-│   ├── dev.sh              # 开发环境启动脚本
-│   ├── prepare.sh          # 预处理脚本
-│   └── start.sh            # 生产环境启动脚本
+├── public/                 # 静态资源（logo.jpeg、插画、og-image.png）
+├── scripts/                # 构建与启动脚本 + gen-assets.mjs（图标/OG图生成）
 ├── src/
-│   ├── app/                # 页面路由与布局
-│   ├── components/ui/      # Shadcn UI 组件库
-│   ├── hooks/              # 自定义 Hooks
-│   ├── lib/                # 工具库
-│   │   └── utils.ts        # 通用工具函数 (cn)
-│   └── server.ts           # 自定义服务端入口
+│   ├── app/
+│   │   ├── (site)/         # 路由组：统一挂 Header/Footer
+│   │   │   ├── page.tsx        # 首页 /
+│   │   │   ├── features/       # 功能特色 /features
+│   │   │   ├── download/       # 下载安装 /download（转化核心页）
+│   │   │   ├── faq/            # 常见问题 /faq
+│   │   │   └── about/          # 关于我们 /about
+│   │   ├── layout.tsx      # 根布局（全站 metadata、根级 JSON-LD、百度统计）
+│   │   ├── robots.ts       # 动态生成 /robots.txt
+│   │   ├── sitemap.ts      # 动态生成 /sitemap.xml
+│   │   ├── icon.png / apple-icon.png / favicon.ico
+│   │   └── globals.css
+│   ├── components/
+│   │   ├── layout/         # site-header、site-footer
+│   │   ├── seo/            # json-ld、breadcrumb
+│   │   ├── site/           # download-button、section-heading、baidu-analytics
+│   │   └── ui/             # Shadcn UI 组件库
+│   ├── hooks/
+│   └── lib/
+│       ├── site.ts         # 【核心配置】品牌词/下载链接/统计ID/导航/SEO页面表
+│       └── utils.ts        # cn 等通用工具
+├── DESIGN.md               # 视觉设计规范
 ├── next.config.ts          # Next.js 配置
 ├── package.json            # 项目依赖管理
 └── tsconfig.json           # TypeScript 配置
 ```
 
-- 项目文件（如 app 目录、pages 目录、components 等）默认初始化到 `src/` 目录下。
+### 关键配置说明（src/lib/site.ts）
+
+- `BRAND = 漫画屋`，`APP_DOWNLOAD_URL`（APK 直链），`BAIDU_TONGJI_ID`（百度统计 ID）
+- `getSiteOrigin()`：从 `COZE_PROJECT_DOMAIN_DEFAULT` 环境变量取域名，禁止硬编码
+- `NAV_ITEMS` / `SEO_PAGES`：导航与各页面 SEO 信息单一数据源，sitemap、面包屑、JSON-LD 均复用
+
+### 变更须知
+
+- 新增页面：先在 `NAV_ITEMS`、`SEO_PAGES` 中注册，再建路由，sitemap 会自动收录
+- 全站唯一 CTA 是 `components/site/download-button.tsx`，导航栏不放按钮，勿新增其他转化按钮
+- 标题品牌词通过根 layout 的 `title.template = 漫画屋_%s` 自动前置，页面只写自身标题即可
+- 修改素材后可执行 `node scripts/gen-assets.mjs` 重新生成 favicon / icon / OG 图
 
 ## 包管理规范
 
