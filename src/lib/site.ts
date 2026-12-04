@@ -7,7 +7,7 @@ export const BRAND = '漫画屋';
 
 /** Android APK 官方下载直链 */
 export const APP_DOWNLOAD_URL =
-  'https://bos.liao-hai.chat/manhua/%E6%BC%AB%E7%94%BB%E5%B1%8B.png';
+  'https://bos.liao-hai.chat/manhua/%e6%bc%ab%e7%94%bb%e5%b1%8b.apk';
 
 /** 百度统计站点 ID */
 export const BAIDU_TONGJI_ID = '0b2732e1693e154e3aa6e31d51c46b5f';
